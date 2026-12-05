@@ -1,33 +1,40 @@
 name: ci
 
-"on": push: branches: - master - main
+on:
+  push:
+    branches:
+      - master
+      - main
 
-permissions: contents: write
+permissions:
+  contents: write
 
-jobs: deploy: runs-on: ubuntu-24.04
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
 
-steps:
-  - uses: actions/checkout@v5
+    steps:
+      - uses: actions/checkout@v5
 
-  - uses: actions/setup-python@v6
-    with:
-      python-version: '3.9'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.9'
 
-  - name: Set cache ID
-    run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+      - name: Set cache ID
+        run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
 
-  - uses: actions/cache@v4
-    with:
-      key: mkdocs-material-${{ env.cache_id }}
-      path: .cache
-      restore-keys: |
-        mkdocs-material-
+      - uses: actions/cache@v4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: .cache
+          restore-keys: |
+            mkdocs-material-
 
-  - name: Install MkDocs Material
-    run: pip install mkdocs-material
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material
 
-  - name: Install MkDocs GLightbox
-    run: pip install mkdocs-glightbox
+      - name: Install MkDocs GLightbox
+        run: pip install mkdocs-glightbox
 
-  - name: Deploy to GitHub Pages
-    run: mkdocs gh-deploy --force
+      - name: Deploy to GitHub Pages
+        run: mkdocs gh-deploy --force
