@@ -6,6 +6,7 @@ authors:
 date: 2026-09-23 
 categories:  
   - NAS
+  - Home Assistant
 ---
 
 ## Home Assistant (HA)
