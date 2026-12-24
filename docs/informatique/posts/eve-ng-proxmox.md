@@ -164,6 +164,28 @@ Une fois l'interface web ouverte, allez dans :
 
 Créez un nouveau compte utilisateur déclaré avec le rôle _Administrator_ et supprimez le compte _admin_.
 
+### HTTPS et reverse proxy
+
+Exemple pour un EVE-NG situé derrière le reverse proxy Nginx Proxy Manager :
+
+```markdown
+location / {
+proxy_pass http://ip-locale:80;
+proxy_buffering off;
+proxy_request_buffering off;
+proxy_set_header X-Forwarded-Host $host;
+proxy_set_header X-Forwarded-Port $server_port;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_cookie_domain ip-locale nom-du-domaine-https.xx;
+}
+```
+
+Pour éviter un problème de login :  
+Désactiver dans l'onglet SSL l'usage du HTTP/2 Support  
+Ne pas oublier la ligne proxy_cookie_domain..... dans la configuration de Nginx Proxy Manager.
+
 ![Image - Rédacteur satisfait](../images/2024/09/redacteur_satisfait_bis.png "Image Pixabay - Mohamed Hassan"){ align=left }
 
 &nbsp;  
